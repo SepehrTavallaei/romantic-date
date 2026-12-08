@@ -1,0 +1,165 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background: #240b16;
+}
+
+/* Background image */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background-image: url("roses.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    z-index: 0;
+}
+
+/* Dark overlay */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(20, 0, 10, 0.55);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Invitation card */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 600px);
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgba(40, 10, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ffd6e5;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    color: #fff0f5;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+button {
+    border: none;
+    padding: 15px 32px;
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.yes-button {
+    background: #ff477e;
+    color: white;
+}
+
+.yes-button:hover {
+    background: #ff1f68;
+}
+
+.no-button {
+    background: #ffffff;
+    color: #8d244a;
+}
+
+.no-button:hover {
+    background: #ffe0eb;
+}
+
+.response-message {
+    margin-top: 25px;
+    min-height: 25px;
+    color: #ffd6e5;
+    font-size: 17px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #ffd6e5;
+}
+
+/* Mobile layout */
+
+@media (max-width: 500px) {
+
+    .container {
+        padding: 35px 20px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
