@@ -1,4 +1,8 @@
 
+/* =====================================
+   GLOBAL SETTINGS
+===================================== */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,88 +11,272 @@
 
 :root {
     color-scheme: dark;
+
     --background: #171717;
     --surface: rgba(32, 32, 32, 0.94);
-    --surface-hover: #303030;
-    --border: rgba(255, 255, 255, 0.12);
+    --surface-light: #292929;
+    --surface-hover: #363636;
+
+    --border: rgba(255, 255, 255, 0.10);
+
     --text: #f5f5f5;
     --muted: #b4b4b4;
+
     --accent: #e8a0b0;
     --accent-hover: #f2b6c3;
 }
 
+/* =====================================
+   PAGE BACKGROUND
+===================================== */
+
 body {
     min-height: 100vh;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 sans-serif;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
     color: var(--text);
+
     background:
-        linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.82)),
+        linear-gradient(
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.84)
+        ),
         url("./roses.jpeg") center center / cover fixed no-repeat;
+
+    background-color: var(--background);
+
+    padding: 40px 16px;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 32px 16px;
+    align-items: flex-start;
 }
 
-.container {
+/* =====================================
+   MAIN INVITATION CARD
+===================================== */
+
+.invitation-card {
     width: 100%;
-    max-width: 680px;
-    padding: 28px;
+    max-width: 720px;
+
+    padding: 36px;
+
     background: var(--surface);
+
     border: 1px solid var(--border);
     border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
-h1, h2, h3 {
-    color: var(--text);
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
     text-align: center;
-    line-height: 1.4;
+    margin-bottom: 36px;
+}
+
+.heart {
+    color: var(--accent);
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
 h1 {
-    font-size: clamp(1.7rem, 5vw, 2.2rem);
+    color: var(--text);
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    font-weight: 650;
+    letter-spacing: -0.7px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+h2 {
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
     margin-bottom: 20px;
 }
 
-p {
-    color: var(--muted);
-    line-height: 1.8;
+.video-section,
+.letter-section,
+.bouquet-section,
+.question-section {
+    margin-bottom: 36px;
+}
+
+/* =====================================
+   VIDEO
+===================================== */
+
+.video-container {
+    width: 100%;
+    overflow: hidden;
+
+    background: #000;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
 }
 
 video {
     display: block;
+
     width: 100%;
-    max-height: 380px;
-    border-radius: 14px;
+    max-height: 420px;
+
     background: #000;
-    margin-bottom: 24px;
+    border-radius: 16px;
 }
 
-img {
+/* =====================================
+   PERSONAL LETTER
+===================================== */
+
+.letter {
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 25px;
+
+    color: var(--text);
+}
+
+.letter p {
+    color: #dedede;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.letter p:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================
+   BOUQUET
+===================================== */
+
+.bouquet-section {
+    text-align: center;
+}
+
+.bouquet-section p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.bouquet-section img {
     display: block;
-    max-width: 100%;
-    height: auto;
-    border-radius: 14px;
-    margin: 24px auto;
+
+    width: 100%;
+    max-width: 440px;
+    max-height: 520px;
+
+    object-fit: cover;
+
+    margin: 0 auto;
+
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+/* =====================================
+   DATE QUESTION
+===================================== */
+
+.question-section {
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 30px 20px;
+}
+
+.question-heart {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.question-section h2 {
+    margin-bottom: 12px;
+}
+
+.question {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 button {
-    font: inherit;
-    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 12px 26px;
+
     border-radius: 999px;
-    padding: 12px 24px;
+    border: 1px solid var(--border);
+
     cursor: pointer;
-    transition: background 0.2s ease,
-                transform 0.2s ease,
-                border-color 0.2s ease;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
 }
 
 button:hover {
     transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
 }
 
 button:focus-visible {
@@ -96,45 +284,125 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-#yesButton {
+/* YES BUTTON */
+
+.yes-button {
     background: var(--accent);
     color: #242424;
     border-color: var(--accent);
-    font-weight: 600;
 }
 
-#yesButton:hover {
+.yes-button:hover {
     background: var(--accent-hover);
+    border-color: var(--accent-hover);
 }
 
-#noButton {
-    background: #303030;
+/* MAYBE LATER BUTTON */
+
+.no-button {
+    background: var(--surface-light);
     color: var(--text);
+    border-color: var(--border);
 }
 
-#noButton:hover {
-    background: #404040;
+.no-button:hover {
+    background: var(--surface-hover);
 }
 
-#responseMessage {
+/* =====================================
+   RESPONSE MESSAGE
+===================================== */
+
+.response-message {
     color: var(--accent);
-    text-align: center;
-    margin-top: 18px;
-    min-height: 24px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-top: 20px;
+    min-height: 22px;
 }
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+
+    color: #858585;
+    font-size: 13px;
+
+    margin-top: 30px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
 
 @media (max-width: 600px) {
+
     body {
+        padding: 16px 10px;
+
         background-attachment: scroll;
-        padding: 16px 12px;
     }
 
-    .container {
-        padding: 20px 16px;
+    .page {
+        min-height: auto;
+    }
+
+    .invitation-card {
+        padding: 22px 16px;
         border-radius: 18px;
     }
 
+    .header {
+        margin-bottom: 28px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    .video-section,
+    .letter-section,
+    .bouquet-section,
+    .question-section {
+        margin-bottom: 28px;
+    }
+
+    .letter {
+        padding: 19px;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+
+    .question-section {
+        padding: 24px 14px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
     button {
-        padding: 11px 20px;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .bouquet-section img {
+        max-height: 420px;
     }
 }

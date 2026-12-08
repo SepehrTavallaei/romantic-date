@@ -1,3 +1,4 @@
+
 "use strict";
 
 const yesButton = document.getElementById("yesButton");
@@ -37,6 +38,5 @@ noButton.addEventListener("click", () => {
 
 // Yes button: redirect directly to Google Meet
 yesButton.addEventListener("click", () => {
-    responseMessage.textContent = "See you there! ❤️";
     window.location.href = MEET_URL;
 });
