@@ -58,15 +58,16 @@ app.post("/api/accept", invitationLimiter, async (req, res) => {
             to: process.env.RECIPIENT_EMAIL,
             subject: "A little date invitation for you ❤️",
 
-            text: `
-My love,
+            text: `My love,
 
-WRITE YOUR PERSONAL EMAIL INVITATION HERE.
+                YOUR PERSONAL INVITATION TEXT
 
-I can't wait to spend some time with you.
+                Here is our Google Meet link:
+                https://meet.google.com/pkr-wbgf-vee
 
-With love ❤️
-            `,
+                I can't wait to spend some time with you.
+
+                With love ❤️`,
 
             html: `
                 <div style="
@@ -91,6 +92,12 @@ With love ❤️
                     <p>
                         I can't wait to spend some time with you.
                     </p>
+                    <p>Here is our Google Meet link:</p>
+                        <p>
+                        <a href="https://meet.google.com/pkr-wbgf-vee">
+                            Join our date ❤️
+                        </a>
+                        </p>
 
                     <p>With love ❤️</p>
                 </div>

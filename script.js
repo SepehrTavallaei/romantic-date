@@ -3,10 +3,10 @@ const noButton = document.getElementById("noButton");
 const responseMessage = document.getElementById("responseMessage");
 
 // CHANGE THIS to your deployed backend URL.
-const API_URL = "https://YOUR-BACKEND-URL.onrender.com/api/accept";
+const API_URL = "https://b30043a685c92f.app.lhr.life/api/accept";
 
 // CHANGE THIS to your actual Google Meet invitation.
-const MEET_URL = "https://meet.google.com/utp-vfys-qdi";
+const MEET_URL = "https://meet.google.com/pkr-wbgf-vee";
 
 const laterMessages = [
     "Are you sure? 🥺",
