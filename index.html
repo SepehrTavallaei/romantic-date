@@ -4,55 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#3b1726">
+
     <title>A Little Invitation ❤️</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="page">
         <section class="invitation-card">
 
-            <div class="heart">❤️</div>
+            <header class="header">
+                <div class="heart">❤️</div>
+                <h1>A Little Date Invitation</h1>
+                <p class="subtitle">Something special, just for you...</p>
+            </header>
 
-            <h1>A Little Date Invitation</h1>
-            <p class="subtitle">Something special, just for you...</p>
-
-            <div class="question">
-                <p>Would you like to go on a date with me?</p>
-            </div>
-
-            <div class="buttons">
-                <button id="yesButton" class="yes-button">
-                    Yes! ❤️
-                </button>
-
-                <button id="noButton" class="no-button">
-                    Maybe later
-                </button>
-            </div>
-
-            <p id="responseMessage" class="response-message"
-               role="status" aria-live="polite"></p>
-
-            <div class="letter-section">
-
-                <h2>A little something for you</h2>
+            <!-- VIDEO: first section -->
+            <section class="video-section">
+                <h2>A little surprise for you ❤️</h2>
 
                 <div class="video-container">
-                    <video controls playsinline preload="metadata">
-                        <source src="date-video.mp4" type="video/mp4">
+                    <video
+                        id="dateVideo"
+                        controls
+                        playsinline
+                        webkit-playsinline
+                        preload="metadata"
+                    >
+                        <source src="./date-video.mp4" type="video/mp4">
                         Your browser does not support this video.
                     </video>
                 </div>
+            </section>
+
+            <!-- PERSONAL LETTER: second section -->
+            <section class="letter-section">
+                <h2>A little something from my heart</h2>
 
                 <div class="letter">
-                    <p>
-                        My love,
-                    </p>
+                    <p>My love,</p>
 
                     <p>
                         WRITE YOUR PERSONAL TEXT HERE.
-                        You can write as many paragraphs as you like.
+                        You can add as many paragraphs as you like.
                     </p>
 
                     <p>
@@ -61,13 +57,56 @@
                         ❤️
                     </p>
                 </div>
+            </section>
 
-                <div class="bouquet-section">
-                    <p>And this is something I'd love to give you...</p>
-                    <img src="bouquet.jpg" alt="A bouquet of flowers">
+            <!-- BOUQUET: third section -->
+            <section class="bouquet-section">
+                <p>And this is something I'd love to give you...</p>
+
+                <img
+                    src="./bouquet.jpg"
+                    alt="A bouquet of flowers"
+                    loading="lazy"
+                >
+            </section>
+
+            <!-- DATE QUESTION: fourth section -->
+            <section class="question-section">
+
+                <div class="heart question-heart">💗</div>
+
+                <h2>One little question...</h2>
+
+                <p class="question">
+                    Would you like to go on a date with me?
+                </p>
+
+                <div class="buttons">
+                    <button
+                        id="yesButton"
+                        class="yes-button"
+                        type="button"
+                    >
+                        Yes! ❤️
+                    </button>
+
+                    <button
+                        id="noButton"
+                        class="no-button"
+                        type="button"
+                    >
+                        Maybe later
+                    </button>
                 </div>
 
-            </div>
+                <p
+                    id="responseMessage"
+                    class="response-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
 
             <footer>
                 Made with love ❤️
@@ -76,6 +115,7 @@
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
+
 </body>
 </html>

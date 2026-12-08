@@ -1,11 +1,18 @@
+"use strict";
+
 const yesButton = document.getElementById("yesButton");
 const noButton = document.getElementById("noButton");
 const responseMessage = document.getElementById("responseMessage");
 
-// CHANGE THIS to your deployed backend URL.
-const API_URL = "https://bcd216e7509bba.app.lhr.life/api/accept";
-// CHANGE THIS to your actual Google Meet invitation.
-const MEET_URL = "https://meet.google.com/pkr-wbgf-vee";
+// IMPORTANT:
+// This is your current localhost.run address.
+// If the tunnel changes, update this URL and push script.js to GitHub.
+const API_URL =
+    "https://2128990e9ebb8c.app.lhr.life/api/accept";
+
+// Your Google Meet invitation
+const MEET_URL =
+    "https://meet.google.com/pkr-wbgf-vee";
 
 const laterMessages = [
     "Are you sure? 🥺",
@@ -18,7 +25,9 @@ const laterMessages = [
 
 let laterIndex = 0;
 
+// Maybe later button
 noButton.addEventListener("click", () => {
+
     responseMessage.textContent =
         laterMessages[laterIndex % laterMessages.length];
 
@@ -35,7 +44,9 @@ noButton.addEventListener("click", () => {
     }
 });
 
+// Yes button
 yesButton.addEventListener("click", async () => {
+
     yesButton.disabled = true;
     noButton.disabled = true;
 
@@ -43,6 +54,7 @@ yesButton.addEventListener("click", async () => {
     responseMessage.textContent = "Just a little moment...";
 
     try {
+
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
@@ -51,10 +63,23 @@ yesButton.addEventListener("click", async () => {
             body: JSON.stringify({})
         });
 
-        const result = await response.json();
+        const responseText = await response.text();
 
-        if (!response.ok) {
-            throw new Error(result.message || "Email could not be sent.");
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                `The server returned an unexpected response (HTTP ${response.status}).`
+            );
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message ||
+                `The server returned HTTP ${response.status}.`
+            );
         }
 
         responseMessage.textContent =
@@ -62,15 +87,22 @@ yesButton.addEventListener("click", async () => {
 
         yesButton.textContent = "See you soon! ❤️";
 
-        setTimeout(() => {
+        // Redirect only after the backend confirms success.
+        window.setTimeout(() => {
             window.location.href = MEET_URL;
-        }, 1800);
+        }, 2000);
 
     } catch (error) {
+
         console.error("Invitation error:", error);
 
-        responseMessage.textContent =
-            "Something went wrong sending the invitation. Please try again.";
+        if (error instanceof TypeError) {
+            responseMessage.textContent =
+                "We couldn't connect to the invitation server. Please try again in a little while. ❤️";
+        } else {
+            responseMessage.textContent =
+                error.message || "Something went wrong. Please try again.";
+        }
 
         yesButton.disabled = false;
         noButton.disabled = false;

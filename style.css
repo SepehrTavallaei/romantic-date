@@ -1,65 +1,75 @@
+/* ---------- General settings ---------- */
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 html {
-    min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
-    min-height: 100svh;
-    font-family: Georgia, serif;
-    color: #fff;
-    background: #351522;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #64243c;
+    background: #3b1726;
+    overflow-x: hidden;
 }
 
-/* Background image layer */
+/* Background image */
+
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
 
-    background-image: url("roses.jpeg");
-    background-size: cover;
+    background-image: url("./roses.jpeg");
     background-position: center center;
+    background-size: cover;
     background-repeat: no-repeat;
 }
 
-/* Dark overlay */
+/* Dark overlay for readability */
+
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: rgba(20, 5, 12, 0.55);
+
+    background: rgba(35, 8, 21, 0.55);
 }
 
+/* ---------- Main layout ---------- */
+
 .page {
+    width: 100%;
     min-height: 100vh;
-    min-height: 100svh;
+    padding: 35px 16px;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 35px 16px;
+    align-items: flex-start;
 }
 
 .invitation-card {
     width: 100%;
-    max-width: 650px;
-    padding: 35px 28px;
+    max-width: 760px;
+    padding: 35px;
+    border-radius: 24px;
+
+    background: rgba(255, 245, 248, 0.96);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+
     text-align: center;
+}
 
-    background: rgba(45, 15, 28, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 22px;
+/* ---------- Header ---------- */
 
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+.header {
+    margin-bottom: 35px;
 }
 
 .heart {
@@ -68,155 +78,266 @@ body::after {
 }
 
 h1 {
-    font-size: clamp(28px, 6vw, 40px);
-    margin-bottom: 12px;
+    margin: 0;
+    font-size: clamp(28px, 5vw, 42px);
+    color: #8d244d;
 }
 
 .subtitle {
-    color: #f5c6d6;
-    margin-bottom: 30px;
+    margin-top: 12px;
+    font-size: 17px;
+    color: #8b6070;
 }
 
-.question {
-    margin: 25px 0;
-    font-size: 20px;
-    line-height: 1.6;
+/* ---------- Video ---------- */
+
+.video-section {
+    margin: 35px 0;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 25px 0;
-}
-
-button {
-    border: none;
-    padding: 14px 27px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s, opacity 0.2s;
-}
-
-button:hover {
-    transform: scale(1.05);
-}
-
-button:disabled {
-    cursor: wait;
-    opacity: 0.7;
-}
-
-.yes-button {
-    background: #e94e83;
-    color: white;
-}
-
-.no-button {
-    background: #fff;
-    color: #742744;
-}
-
-.response-message {
-    min-height: 30px;
-    color: #ffd6e4;
-    line-height: 1.5;
-    margin: 15px 0;
-}
-
-.letter-section {
-    margin-top: 45px;
-    padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
+.video-section h2,
 .letter-section h2 {
     font-size: 25px;
+    color: #8d244d;
     margin-bottom: 22px;
 }
 
 .video-container {
     width: 100%;
-    margin: 20px auto 28px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1b1015;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
 .video-container video {
     display: block;
     width: 100%;
-    max-height: 420px;
-    border-radius: 14px;
-    background: #000;
+    height: auto;
+    max-height: 75vh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #1b1015;
+}
+
+/* ---------- Personal letter ---------- */
+
+.letter-section {
+    margin: 40px 0;
 }
 
 .letter {
+    padding: 25px;
+    border-radius: 16px;
+
+    background: #fff0f4;
+    border: 1px solid #f1c9d5;
+
     text-align: left;
-    font-size: 17px;
     line-height: 1.9;
-    color: #fff1f5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    margin: 25px 0;
+    font-size: 17px;
+    color: #64243c;
+
+    overflow-wrap: break-word;
 }
 
 .letter p {
-    margin-bottom: 18px;
+    margin: 0 0 18px;
 }
 
+.letter p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Bouquet ---------- */
+
 .bouquet-section {
-    margin-top: 35px;
+    margin: 40px 0;
 }
 
 .bouquet-section p {
-    color: #ffd6e4;
+    font-size: 18px;
     line-height: 1.6;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .bouquet-section img {
     display: block;
     width: 100%;
     max-width: 420px;
+    height: auto;
     margin: 0 auto;
+
     border-radius: 16px;
-    object-fit: cover;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
+
+/* ---------- Date question ---------- */
+
+.question-section {
+    margin-top: 45px;
+    padding: 30px 20px;
+
+    border-radius: 20px;
+    background: #ffe8ef;
+    border: 1px solid #f1c3d2;
+}
+
+.question-heart {
+    font-size: 35px;
+}
+
+.question-section h2 {
+    margin: 5px 0 15px;
+    font-size: 27px;
+    color: #8d244d;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 15px 0 25px;
+}
+
+/* ---------- Buttons ---------- */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 30px;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.yes-button {
+    color: white;
+    background: #c72f65;
+    box-shadow: 0 5px 15px rgba(199, 47, 101, 0.25);
+}
+
+.yes-button:hover:not(:disabled) {
+    background: #a91e50;
+}
+
+.no-button {
+    color: #8d244d;
+    background: #ffffff;
+    border: 1px solid #e6aabd;
+}
+
+.no-button:hover:not(:disabled) {
+    background: #fff5f8;
+}
+
+.response-message {
+    min-height: 28px;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #8d244d;
+}
+
+/* ---------- Footer ---------- */
 
 footer {
     margin-top: 35px;
-    color: #f5c6d6;
     font-size: 14px;
+    color: #986b7b;
 }
 
-/* Phone layout */
+/* ---------- Mobile layout ---------- */
+
 @media (max-width: 600px) {
+
     .page {
-        align-items: flex-start;
-        padding: 18px 10px;
+        padding: 14px 10px;
     }
 
     .invitation-card {
-        padding: 28px 17px;
+        padding: 22px 15px;
         border-radius: 18px;
     }
 
+    .header {
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .video-section h2,
+    .letter-section h2 {
+        font-size: 22px;
+    }
+
+    .video-container {
+        border-radius: 12px;
+    }
+
+    .video-container video {
+        max-height: 65vh;
+        aspect-ratio: auto;
+    }
+
+    .letter {
+        padding: 19px;
+        font-size: 16px;
+    }
+
+    .bouquet-section img {
+        border-radius: 12px;
+    }
+
+    .question-section {
+        padding: 25px 14px;
+    }
+
+    .question-section h2 {
+        font-size: 24px;
+    }
+
     .question {
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .buttons {
         flex-direction: column;
-        align-items: stretch;
     }
 
     button {
         width: 100%;
+        max-width: 280px;
         min-height: 48px;
-    }
-
-    .letter {
-        font-size: 16px;
     }
 }
