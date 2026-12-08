@@ -1,57 +1,81 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>A Special Invitation ❤️</title>
-
+    <meta name="theme-color" content="#3b1726">
+    <title>A Little Invitation ❤️</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <div class="background"></div>
-    <div class="background-overlay"></div>
+    <main class="page">
+        <section class="invitation-card">
 
-    <main class="container">
+            <div class="heart">❤️</div>
 
-        <div class="heart">❤️</div>
+            <h1>A Little Date Invitation</h1>
+            <p class="subtitle">Something special, just for you...</p>
 
-        <h1>Will You Go on a Date With Me?</h1>
+            <div class="question">
+                <p>Would you like to go on a date with me?</p>
+            </div>
 
-        <p class="subtitle">
-            I have something special planned for us...
-        </p>
+            <div class="buttons">
+                <button id="yesButton" class="yes-button">
+                    Yes! ❤️
+                </button>
 
-        <p class="message">
-            Baby,<br><br>
-            Even though we're so far from eachother, you always make me feel so close to you🥺.
-            I wish I could be there with you, holding your hand and looking into your eyes.
-            Until that day comes, I would do anything just to get us an inch closer to each other,
-            Will you go on a little date with me please? ❤️🥺 with your baby bear 🐻
-         </p>
-        <div class="buttons">
+                <button id="noButton" class="no-button">
+                    Maybe later
+                </button>
+            </div>
 
-            <button id="yesButton" class="yes-button">
-                Yes! ❤️
-            </button>
+            <p id="responseMessage" class="response-message"
+               role="status" aria-live="polite"></p>
 
-            <button id="noButton" class="no-button">
-                Maybe Later
-            </button>
+            <div class="letter-section">
 
-        </div>
+                <h2>A little something for you</h2>
 
-        <p id="responseMessage" class="response-message"></p>
+                <div class="video-container">
+                    <video controls playsinline preload="metadata">
+                        <source src="date-video.mp4" type="video/mp4">
+                        Your browser does not support this video.
+                    </video>
+                </div>
 
-        <p class="footer">
-            Made with love, just for you.
-        </p>
+                <div class="letter">
+                    <p>
+                        My love,
+                    </p>
 
+                    <p>
+                        WRITE YOUR PERSONAL TEXT HERE.
+                        You can write as many paragraphs as you like.
+                    </p>
+
+                    <p>
+                        With all my love,
+                        <br>
+                        ❤️
+                    </p>
+                </div>
+
+                <div class="bouquet-section">
+                    <p>And this is something I'd love to give you...</p>
+                    <img src="bouquet.jpg" alt="A bouquet of flowers">
+                </div>
+
+            </div>
+
+            <footer>
+                Made with love ❤️
+            </footer>
+
+        </section>
     </main>
 
+    <script src="script.js"></script>
 </body>
 </html>

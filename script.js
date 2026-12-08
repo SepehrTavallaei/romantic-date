@@ -1,31 +1,80 @@
-
-console.log("Romantic invitation website loaded!");
-
 const yesButton = document.getElementById("yesButton");
 const noButton = document.getElementById("noButton");
 const responseMessage = document.getElementById("responseMessage");
 
-// YES button: redirect to Google Meet
+// CHANGE THIS to your deployed backend URL.
+const API_URL = "https://YOUR-BACKEND-URL.onrender.com/api/accept";
 
-yesButton.addEventListener("click", function () {
+// CHANGE THIS to your actual Google Meet invitation.
+const MEET_URL = "https://meet.google.com/utp-vfys-qdi";
 
-    console.log("YES button clicked!");
+const laterMessages = [
+    "Are you sure? 🥺",
+    "Please give me a chance? ❤️",
+    "What if I promise to make it special?",
+    "One little date? Pretty please? 🌹",
+    "I was really looking forward to this...",
+    "No pressure, my love. You can take your time. ❤️"
+];
 
-    yesButton.disabled = true;
-    yesButton.textContent = "Taking you to our date... ❤️";
+let laterIndex = 0;
 
-    responseMessage.textContent = "See you there! ❤️";
+noButton.addEventListener("click", () => {
+    responseMessage.textContent =
+        laterMessages[laterIndex % laterMessages.length];
 
-    // Redirect through our Node.js server
-    window.location.href = "https://meet.google.com/YOUR-MEETING-CODE";
+    laterIndex++;
 
+    if (laterIndex === 1) {
+        noButton.textContent = "Let me think...";
+    } else if (laterIndex === 2) {
+        noButton.textContent = "Are you really sure?";
+    } else if (laterIndex === 3) {
+        noButton.textContent = "One more chance?";
+    } else {
+        noButton.textContent = "Maybe later ❤️";
+    }
 });
 
-// MAYBE LATER button
+yesButton.addEventListener("click", async () => {
+    yesButton.disabled = true;
+    noButton.disabled = true;
 
-noButton.addEventListener("click", function () {
+    yesButton.textContent = "Sending your invitation... ❤️";
+    responseMessage.textContent = "Just a little moment...";
 
-    responseMessage.textContent =
-        "That's okay! I'll be waiting for you. ❤️";
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
 
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Email could not be sent.");
+        }
+
+        responseMessage.textContent =
+            "Your invitation is on its way! ❤️ See you there!";
+
+        yesButton.textContent = "See you soon! ❤️";
+
+        setTimeout(() => {
+            window.location.href = MEET_URL;
+        }, 1800);
+
+    } catch (error) {
+        console.error("Invitation error:", error);
+
+        responseMessage.textContent =
+            "Something went wrong sending the invitation. Please try again.";
+
+        yesButton.disabled = false;
+        noButton.disabled = false;
+        yesButton.textContent = "Yes! ❤️";
+    }
 });
